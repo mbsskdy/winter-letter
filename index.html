@@ -650,7 +650,7 @@ mailText.oninput=()=>{
  postId=null;
 };
 async function mailRequest(url,options){
- const response=await fetch(url,options);
+ const response=await fetch(location.hostname==='mbsskdy.github.io'?'https://winter-letter-mailbox.winter-letter-mbsskdy.workers.dev'+url:url,options);
  const result=await response.json();
  if(!response.ok)throw Error(result.error||'信箱暂时无法连接，请稍后再试。');
  return result;
